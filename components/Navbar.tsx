@@ -1,0 +1,112 @@
+import React from 'react';
+import { View, Text, Pressable, StyleSheet, useWindowDimensions } from 'react-native';
+import { LogOut, Server } from 'lucide-react-native';
+import { router } from 'expo-router';
+import { useDispatch, useSelector } from 'react-redux';
+import { logout } from '../redux/slices/authSlice';
+import { RootState } from '../redux/store';
+
+export default function Navbar() {
+  const { width } = useWindowDimensions();
+  const isSmallScreen = width < 500;
+
+  const dispatch = useDispatch();
+  const user = useSelector((state: RootState) => state.auth.user);
+
+  const handleLogout = () => {
+    dispatch(logout()); // clear auth state
+    router.replace('/login'); // redirect to login page
+  };
+
+  return (
+    <View
+      style={[
+        styles.navbar,
+        {
+          marginVertical: isSmallScreen ? 30 : 0,
+          marginBottom: 0,
+          paddingVertical: isSmallScreen ? 12 : 20,
+          paddingHorizontal: isSmallScreen ? 30 : 160,
+        },
+      ]}
+    >
+      {/* Left: Logo + App Name */}
+      <View style={styles.logoContainer}>
+        <Server color="#1E66F9" size={28} />
+        <Text style={styles.logoText}>Acaya</Text>
+      </View>
+
+      {/* Right: Welcome + Logout */}
+      <View style={styles.rightContainer}>
+        {!isSmallScreen && (
+          <Text style={styles.welcome}>Welcome, {user?.name || 'Nityam'}</Text>
+        )}
+
+        <Pressable
+          onPress={handleLogout}
+          style={isSmallScreen ? styles.iconButton : styles.logoutButton}
+        >
+          <LogOut color="#000" size={18} />
+          {!isSmallScreen && <Text style={styles.logoutText}>Logout</Text>}
+        </Pressable>
+      </View>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  navbar: {
+    width: '100%',
+    paddingVertical: 8,
+    paddingHorizontal: 0,
+    backgroundColor: '#fff',
+    borderBottomWidth: 1,
+    borderColor: '#e0e0e0',
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+  },
+  logoContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+  logoText: {
+    fontSize: 20,
+    fontWeight: '700',
+    marginLeft: 8,
+    fontFamily: 'serif',
+  },
+  rightContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 12,
+  },
+  welcome: {
+    fontSize: 14,
+    color: '#333',
+    marginRight: 15,
+    fontFamily: 'serif',
+  },
+  logoutButton: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+    paddingVertical: 6,
+    paddingHorizontal: 12,
+    borderWidth: 1,
+    borderColor: '#ccc',
+    borderRadius: 8,
+    backgroundColor: '#f8f8f8',
+  },
+  iconButton: {
+    padding: 8,
+    borderWidth: 1,
+    borderColor: '#ccc',
+    borderRadius: 8,
+    backgroundColor: '#f8f8f8',
+  },
+  logoutText: {
+    fontSize: 14,
+    fontWeight: '600',
+  },
+});
