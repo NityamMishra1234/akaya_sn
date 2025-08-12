@@ -1,8 +1,7 @@
+import { Battery, Lock } from 'lucide-react-native';
 import React from 'react';
-import { View, Text, StyleSheet } from 'react-native';
-import { Lock, Battery } from 'lucide-react-native'; 
-import { Device } from '../redux/slices/devicesSlice'; 
-import { useWindowDimensions } from 'react-native';
+import { StyleSheet, Text, useWindowDimensions, View } from 'react-native';
+import { Device } from '../redux/slices/devicesSlice';
 
 
 // This helper helps us to check the content of the card in such a way that we can typecheck them.
@@ -23,7 +22,7 @@ export default function DeviceStatusRow({ device }: { device: Device }) {
     <View style={ [styles.container , {}  ]}>
       {/* Status Card */}
       <InfoCard label="Status">
-        <View style={[styles.statusBadge, { backgroundColor: device.status === 'Active' ? '#1E66F9' : '#B0B0B0' }]}>
+        <View style={[styles.statusBadge, { backgroundColor: device.status === 'Active' ? '#452ad1ff' : '#B0B0B0' }]}>
           <Text style={styles.statusBadgeText}>{device.status}</Text>
         </View>
       </InfoCard>
@@ -66,7 +65,7 @@ const styles = StyleSheet.create({
     backgroundColor: '#fff',
     borderRadius: 12,
     paddingVertical: 12,
-    paddingHorizontal: 16,
+    paddingHorizontal: 10,
     marginHorizontal: 6,
     shadowColor: '#000',
     shadowOpacity: 0.08,
@@ -88,7 +87,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   cardValueText: {
-    fontSize: 14,
+    fontSize: 10,
     fontWeight: '600',
     color: '#333',
   },
@@ -99,11 +98,11 @@ const styles = StyleSheet.create({
   },
   statusBadgeText: {
     color: '#fff',
-    fontSize: 12,
+    fontSize: 10,
     fontWeight: 'bold',
   },
   firmwareText: {
-    fontSize: 12,
+    fontSize: 8,
     color: '#888',
     marginTop: 2,
   }

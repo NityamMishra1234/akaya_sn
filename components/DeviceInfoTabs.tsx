@@ -1,8 +1,7 @@
-import React from 'react';
-import { useSelector } from 'react-redux';
-import { View, Text, StyleSheet, useWindowDimensions } from 'react-native';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
-import { RootState } from '@/redux/store';
+import { StyleSheet, Text, useWindowDimensions, View } from 'react-native';
+import { useSelector } from 'react-redux';
+import { RootState } from '../redux/store';
 
 export default function DeviceInfoTabs() {
   const selectedDevice = useSelector((state: RootState) => state.devices?.selectedDevice);
@@ -101,7 +100,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   cardHeaderText: {
-    fontWeight: '700',
+    fontWeight: '400',
     fontSize: 18,
     color: '#222',
   },

@@ -2,14 +2,14 @@ import { Ionicons } from '@expo/vector-icons';
 import { format } from 'date-fns';
 import React, { useMemo, useState } from 'react';
 import {
-    Dimensions,
-    Platform,
-    Text as RNText,
-    ScrollView,
-    StyleSheet,
-    TextInput,
-    TouchableOpacity,
-    View,
+  Dimensions,
+  Platform,
+  Text as RNText,
+  ScrollView,
+  StyleSheet,
+  TextInput,
+  TouchableOpacity,
+  View,
 } from 'react-native';
 import { LineChart } from 'react-native-gifted-charts';
 
@@ -394,4 +394,10 @@ const styles = StyleSheet.create({
     fontSize: 16,
     color: '#6c757d',
   },
+  container :{
+    // flex: 1,
+    // justifyContent: 'center',
+    // alignItems: 'center',
+    // backgroundColor: '#f2f4f8',
+  }
 });

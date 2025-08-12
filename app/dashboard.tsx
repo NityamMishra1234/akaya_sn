@@ -1,9 +1,10 @@
-import React, { useState } from 'react';
-import { View, Text, StyleSheet, Pressable, useWindowDimensions, ScrollView } from 'react-native';
+import { Plus } from 'lucide-react-native';
+import { useState } from 'react';
+import { Pressable, ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import AddDeviceModal from '../components/AddDeviceModal';
 import DeviceGrid from '../components/DeviceGrid';
-import { Plus } from 'lucide-react-native';
 import Navbar from '../components/Navbar';
+import SearchBar from '../components/SearchBar';
 
 export default function Dashboard() {
   const [modalVisible, setModalVisible] = useState(false);
@@ -58,7 +59,7 @@ export default function Dashboard() {
           <Text style={styles.btnText}>Add Device</Text>
         </Pressable>
       </View>
-
+          <SearchBar/>
       {/* Scrollable Device Grid */}
       <ScrollView
         contentContainerStyle={[
@@ -70,6 +71,7 @@ export default function Dashboard() {
         ]}
         showsVerticalScrollIndicator={false}
       >
+        
         <DeviceGrid />
         <AddDeviceModal
           visible={modalVisible}
@@ -83,7 +85,7 @@ export default function Dashboard() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#fffbfbff', // full screen white background
+    backgroundColor: '#ffffffff', // full screen white background
   },
   scrollContainer: {
     flexGrow: 1,

@@ -1,135 +1,121 @@
-export const mockDevices = [
-  {
-    id: "device-001",
-    name: "Boxes Alpha",
-    status: "Active",
-    isLocked: false,
-    temperature: 22.5,
-    humidity: 65,
-    batteryLevel: 85,
-    firmwareVersion: "2.1.4",
-    model: "Smart-Cold Pro",
-    location: {
-      lat: 28.512810676597134,
-      lng: 77.41089686361751,
-      address: "Bhutani Alphathum, Noida",
-    },
-    lastUpdate: "2024-01-15T10:30:00Z",
-  },
-  {
-    id: "device-002",
-    name: "Boxes Beta",
-    status: "Active",
-    isLocked: true,
-    temperature: 18.2,
-    humidity: 72,
-    batteryLevel: 92,
-    firmwareVersion: "2.1.4",
-    model: "Smart-Hot Pro",
-    location: {
-      lat: 28.500858376687585,
-      lng: 77.41024402279486,
-      address: "Advant-Navis Business Park, Noida",
-    },
-    lastUpdate: "2024-01-15T10:25:00Z",
-  },
-  {
-    id: "device-003",
-    name: "Boxes Gamma",
-    status: "Inactive",
-    isLocked: false,
-    temperature: 25.1,
-    humidity: 58,
-    batteryLevel: 23,
-    firmwareVersion: "2.0.8",
-    model: "Smart-Cold Lite",
-    location: {
-      lat: 28.45348283268597,
-      lng: 77.52569730930094,
-      address: "Venice Mall, Greater Noida",
-    },
-    lastUpdate: "2024-01-15T09:45:00Z",
-  },
-  {
-    id: "device-004",
-    name: "Boxes Delta",
-    status: "Active",
-    isLocked: true,
-    temperature: 20.8,
-    humidity: 68,
-    batteryLevel: 76,
-    firmwareVersion: "2.1.4",
-    model: "Smart-Hot Pro",
-    location: {
-      lat: 28.4657175323203,
-      lng: 77.51091716697341,
-      address: "Pari Chowk ,Greater-Noida",
-    },
-    lastUpdate: "2024-01-15T10:28:00Z",
-  },
-  {
-    id: "device-005",
-    name: "Boxes Epsilon",
-    status: "Active",
-    isLocked: false,
-    temperature: 23.7,
-    humidity: 61,
-    batteryLevel: 88,
-    firmwareVersion: "2.1.4",
-    model: "Smart-Hot Pro",
-    location: {
-      lat: 28.457009351307548,
-      lng: 77.50032775753647,
-      address: "Knowledge-Park II, Greater Noida",
-    },
-    lastUpdate: "2024-01-15T10:32:00Z",
-  },
-  {
-    id: "device-006",
-    name: "Boxes Zeta",
-    status: "Inactive",
-    isLocked: true,
-    temperature: 19.4,
-    humidity: 74,
-    batteryLevel: 45,
-    firmwareVersion: "2.0.8",
-    model: "Smart-Cold Lite",
-    location: {
-      lat: 28.56373316506731,
-      lng: 77.33457546878266,
-      address: "Botanical Garden, Sector-37",
-    },
-    lastUpdate: "2024-01-15T09:15:00Z",
-  },
-]
+// Function to generate a specified number of mock devices
+import { subHours, subMinutes } from 'date-fns';
+const generateMockDevices = (count : any) => {
+  const devices = [];
+  const statusOptions = ['Active'];
+  const modelOptions = ['Smart-Cold Pro', 'Smart-Hot Pro', 'Smart-Cold Lite'];
+  const addresses = [
+    "Bhutani Alphathum, Noida",
+    "Advant-Navis Business Park, Noida",
+    "Venice Mall, Greater Noida",
+    "Pari Chowk, Greater-Noida",
+    "Knowledge-Park II, Greater Noida",
+    "Botanical Garden, Sector-37, Noida",
+    "Sector-18 Market, Noida",
+    "DLF Mall of India, Noida",
+    "Gaur City Mall, Greater Noida",
+    "Shipra Mall, Indirapuram",
+    "Atta Market, Noida",
+    "The Great India Place, Noida",
+    "Noida One Tower, Noida",
+    "Logix City Centre, Noida",
+    "Ecotech 3, Greater Noida",
+    "Wipro Campus, Greater Noida",
+    "Sharda University, Greater Noida",
+    "Amity University, Noida"
+  ];
+  
+  // Base latitude and longitude for a wider random spread around Noida/Greater Noida
+  const baseLat = 28.5;
+  const baseLng = 77.4;
 
-export const mockSensorLogs = [
-  { id: "log-001", deviceId: "device-001", timestamp: "2024-01-15T10:30:00Z", temperature: 22.5, humidity: 65 },
-  { id: "log-002", deviceId: "device-001", timestamp: "2024-01-15T10:00:00Z", temperature: 22.3, humidity: 64 },
-  { id: "log-003", deviceId: "device-001", timestamp: "2024-01-15T09:30:00Z", temperature: 22.1, humidity: 66 },
-  { id: "log-004", deviceId: "device-001", timestamp: "2024-01-15T09:00:00Z", temperature: 21.9, humidity: 67 },
-  { id: "log-005", deviceId: "device-001", timestamp: "2024-01-15T08:30:00Z", temperature: 21.8, humidity: 65 },
-  { id: "log-007", deviceId: "device-001", timestamp: "2024-01-15T08:30:00Z", temperature: 21.8, humidity: 65 },
-  { id: "log-006", deviceId: "device-002", timestamp: "2024-01-15T10:25:00Z", temperature: 18.2, humidity: 72 },
-  { id: "log-008", deviceId: "device-001", timestamp: "2024-01-15T08:30:00Z", temperature: 21.8, humidity: 65 },
-  { id: "log-007", deviceId: "device-002", timestamp: "2024-01-15T09:55:00Z", temperature: 18.0, humidity: 71 },
-  { id: "log-008", deviceId: "device-002", timestamp: "2024-01-15T09:25:00Z", temperature: 17.8, humidity: 73 },
-  { id: "log-009", deviceId: "device-003", timestamp: "2024-01-15T09:45:00Z", temperature: 25.1, humidity: 58 },
-  { id: "log-010", deviceId: "device-003", timestamp: "2024-01-15T09:15:00Z", temperature: 24.9, humidity: 59 },
-]
+  for (let i = 1; i <= count; i++) {
+    const status = statusOptions[Math.floor(Math.random() * statusOptions.length)];
+    const isLocked = Math.random() > 0.5; // 50% chance of being locked
+    const temperature = (Math.random() * (30 - 15) + 15).toFixed(1); // Between 15.0 and 30.0
+    const humidity = Math.floor(Math.random() * (80 - 40) + 40); // Between 40 and 80
+    const batteryLevel = Math.floor(Math.random() * 100); // Between 0 and 99
+    const firmwareVersion = `2.1.${Math.floor(Math.random() * 10)}`; // e.g., 2.1.0 to 2.1.9
+    const model = modelOptions[Math.floor(Math.random() * modelOptions.length)];
+    
+    // Generate a lastUpdate time within the last 24 hours
+    const lastUpdate = new Date(Date.now() - Math.random() * 86400000).toISOString(); 
+    
+    // Generate random coordinates slightly offset from the base, ensuring variety
+    const lat = parseFloat((baseLat + (Math.random() - 0.5) * 0.2).toFixed(14));
+    const lng = parseFloat((baseLng + (Math.random() - 0.5) * 0.2).toFixed(14));
+    const address = addresses[Math.floor(Math.random() * addresses.length)];
+
+    devices.push({
+      id: `device-${String(i).padStart(4, '0')}`, // Ensures IDs like device-0001, device-0010
+      name: `Boxes ${i}`,
+      status,
+      isLocked,
+      temperature: parseFloat(temperature),
+      humidity,
+      batteryLevel,
+      firmwareVersion,
+      model,
+      location: {
+        lat: lat,
+        lng: lng,
+        address,
+      },
+      lastUpdate,
+    });
+  }
+
+  return devices;
+};
+
+// Generate an array of 1000 mock devices and export it
+export const mockDevices = generateMockDevices(50);
+
+// --- Generate Sensor Logs for ALL Devices (7 days, every 15 minutes) ---
+export const mockSensorLogs = (() => {
+  const allLogs = [];
+  let logIdCounter = 1;
+
+  mockDevices.forEach(device => {
+    const now = new Date(); // Current time for relative timestamps
+    // 7 days * 24 hours/day * 4 intervals/hour = 672 intervals per device
+    const totalIntervals = 7 * 24 * 4; 
+
+    for (let i = 0; i < totalIntervals; i++) {
+      const minutesAgo = i * 15;
+      const timestamp = subMinutes(now, minutesAgo).toISOString();
+
+      // Simulate slight variations for temperature and humidity
+      const temperature = parseFloat((20 + (Math.random() - 0.5) * 10).toFixed(1)); // 15 to 25
+      const humidity = Math.floor(60 + (Math.random() - 0.5) * 20); // 50 to 70
+
+      allLogs.push({
+        id: `log-${String(logIdCounter++).padStart(7, '0')}`, // Unique ID for each log
+        deviceId: device.id,
+        timestamp: timestamp,
+        temperature: temperature,
+        humidity: humidity,
+      });
+    }
+  });
+   return allLogs.sort((a, b) => new Date(b.timestamp).getTime() - new Date(a.timestamp).getTime());
+})();
 
 export const generateChartData = (deviceId, hours = 24) => {
   const data = [];
   const now = new Date();
 
+  // Loop from 'hours' ago to now, stepping hourly
   for (let i = hours; i >= 0; i--) {
-    const time = new Date(now.getTime() - i * 60 * 60 * 1000);
+    const time = subHours(now, i); // Use subHours for hourly steps
+
     data.push({
-      timestamp: time.toISOString(), // <- real ISO timestamp for filtering
+      timestamp: time.toISOString(), // Real ISO timestamp for filtering
       temperature: Math.round((20 + Math.random() * 10) * 10) / 10,
       humidity: Math.round((50 + Math.random() * 30) * 10) / 10,
     });
   }
 
-  return data;
+  // Sort by timestamp in ascending order (oldest first for charts)
+  return data.sort((a, b) => new Date(a.timestamp).getTime() - new Date(b.timestamp).getTime());
 };

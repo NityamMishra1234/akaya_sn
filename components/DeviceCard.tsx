@@ -1,7 +1,7 @@
 // components/DeviceCard.tsx
 
-import { View, Text, StyleSheet, Pressable } from 'react-native';
-import { Lock, Unlock, Thermometer, Droplet, BatteryFull } from 'lucide-react-native';
+import { BatteryFull, Droplet, Lock, Thermometer, Unlock } from 'lucide-react-native';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { Device } from '../redux/slices/devicesSlice';
 
 interface Props {
@@ -23,7 +23,7 @@ export default function DeviceCard({ device, onPress }: Props) {
         <Text
           style={[
             styles.status,
-            { backgroundColor: device.status === 'Active' ? '#1E66F9' : '#ddd' },
+            { backgroundColor: device.status === 'Active' ? '#1e66f9ff' : '#ddd' },
           ]}
         >
           {device.status}

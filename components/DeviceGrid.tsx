@@ -1,32 +1,68 @@
 // DeviceGrid.tsx
-import React from 'react';
-import { useSelector, useDispatch } from 'react-redux';
-import { View, Text, StyleSheet, Pressable, useWindowDimensions, ScrollView } from 'react-native';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
-import { RootState } from '../redux/store';
-import { setSelectedDevice } from '../redux/slices/devicesSlice'; // ✅ import your action
+import { LucideDroplets, LucideThermometer } from 'lucide-react-native';
+import { useState } from 'react';
+import { Platform, Pressable, ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
+import { useDispatch, useSelector } from 'react-redux';
 import type { Device } from '../redux/slices/devicesSlice'; // ✅ ensure same type
-import { useLocalSearchParams } from "expo-router";
+import { setSelectedDevice } from '../redux/slices/devicesSlice'; // ✅ import your action
+import { RootState } from '../redux/store';
+
 const DeviceCard = ({ device }: { device: Device }) => {
   const dispatch = useDispatch();
   const router = useRouter();
   const isInactive = device.status === 'Inactive';
-  
+  const [isHovered, setIsHovered] = useState(false);
   const handlePress = () => {
     dispatch(setSelectedDevice(device.id));
     router.push(`/device/${device.id}`);; 
   };
+  const {width} = useWindowDimensions()
+  const isSmallScreen = width < 700
+// It is for the data and time in our required formate 
+
+  const formatLastUpdate = (isoString: string) => {
+  if (!isoString) return 'No data';
+
+  const date = new Date(isoString);
+
+  return date.toLocaleString('en-IN', {
+    day: '2-digit',
+    month: '2-digit',
+    year: '2-digit',
+    hour: '2-digit',
+    minute: '2-digit',
+    hour12: true,
+  });
+};
+
 
   return (
     <Pressable
       onPress={handlePress}
-      style={[styles.card, isInactive && styles.inactiveCard]}
+      onHoverIn={() => Platform.OS === 'web' && setIsHovered(true)}
+      onHoverOut={() => Platform.OS === 'web' && setIsHovered(false)}
+      style={[
+        styles.card,
+        isInactive && styles.inactiveCard,
+        isHovered && Platform.OS === 'web' ? styles.hover : null, { elevation:isSmallScreen ? 5 : 1 }
+      ]}
     >
       <View style={styles.cardHeader}>
         <Text style={styles.deviceName}>{device.name}</Text>
-        <View style={[styles.statusBadge, device.status === 'Active' ? styles.activeBadge : styles.inactiveBadge]}>
-          <Text style={[styles.statusText, device.status === 'Active' ? styles.activeStatusText : styles.inactiveStatusText]}>
+        <View
+          style={[
+            styles.statusBadge,
+            device.status === 'Active' ? styles.activeBadge : styles.inactiveBadge,
+          ]}
+        >
+          <Text
+            style={[
+              styles.statusText,
+              device.status === 'Active' ? styles.activeStatusText : styles.inactiveStatusText,
+            ]}
+          >
             {device.status}
           </Text>
         </View>
@@ -36,28 +72,34 @@ const DeviceCard = ({ device }: { device: Device }) => {
 
       <View style={styles.infoRow}>
         <View style={styles.infoItem}>
-          <MaterialCommunityIcons name={device.isLocked ? 'lock' : 'lock-open-variant'} size={20} color={device.isLocked ? '#E53935' : '#43A047'} />
+          <MaterialCommunityIcons
+            name={device.isLocked ? 'lock-outline' : 'lock-open-variant-outline'}
+            size={20}
+            color={device.isLocked ? '#E53935' : '#43A047'}
+          />
           <Text style={styles.infoText}>{device.isLocked ? 'Locked' : 'Unlocked'}</Text>
         </View>
         <View style={styles.infoItem}>
-          <MaterialCommunityIcons name="battery" size={20} color="#64B5F6" />
+          <MaterialCommunityIcons name="battery-outline" size={20} color="black" />
           <Text style={styles.infoText}>{device.batteryLevel}%</Text>
         </View>
       </View>
 
       <View style={styles.infoRow}>
         <View style={styles.infoItem}>
-          <MaterialCommunityIcons name="thermometer" size={20} color="#E53935" />
+          <LucideThermometer size={20} color="#E53935" />
           <Text style={styles.infoText}>{device.temperature}°C</Text>
         </View>
         <View style={styles.infoItem}>
-          <MaterialCommunityIcons name="water-percent" size={20} color="#64B5F6" />
+          <LucideDroplets size={20} color="#64B5F6" />
           <Text style={styles.infoText}>{device.humidity}%</Text>
         </View>
       </View>
 
       <View style={styles.cardFooter}>
-        <Text style={styles.footerText}>Last update: {device.lastUpdate}</Text>
+        <Text style={styles.footerText}>
+  Last update: {formatLastUpdate(device.lastUpdate)}
+</Text>
       </View>
     </Pressable>
   );
@@ -80,7 +122,7 @@ export default function DeviceGrid() {
   }
 
   return isLargeScreen ? (
-    <View style={[styles.grid, { paddingHorizontal: 90 }]}>
+    <View style={[styles.grid, { paddingHorizontal: 100 }]}>
       {devices.map(device => (
         <View key={device.id} style={styles.gridItem}>
           <DeviceCard device={device} />
@@ -101,32 +143,36 @@ export default function DeviceGrid() {
 const styles = StyleSheet.create({
   scrollViewContent: {
     paddingHorizontal: 16,
-    paddingBottom: 24,
+    paddingBottom: 40,
   },
   item: {
-    marginBottom: 12,
+    marginBottom: 30,
   },
   grid: {
     flexDirection: 'row',
     flexWrap: 'wrap',
     justifyContent: 'flex-start',
     // backgroundColor: '#f7f8fa',
+    marginVertical : 5
   },
   gridItem: {
     width: '33.33%',
-    padding: 12,
+    paddingHorizontal: 5 ,
+    paddingVertical : 10
   },
   card: {
-    backgroundColor: '#fff',
-    borderRadius: 12,
-    padding: 16,
+    backgroundColor: '#ffffffff',
+    borderRadius: 6,
+    paddingHorizontal: 20,
+    paddingVertical : 20,
     shadowColor: '#000',
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.1,
-    shadowRadius: 8,
-    elevation: 5,
-    borderWidth: 1,
-    borderColor: '#E0E0E0',
+    // shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.2,
+    shadowRadius: 2,
+    
+   
+    // borderWidth: 1,
+    borderColor: '#E0E0E0'
   },
   inactiveCard: {
     backgroundColor: '#FAFAFA',
@@ -148,20 +194,22 @@ const styles = StyleSheet.create({
     borderRadius: 16,
   },
   activeBadge: {
-    backgroundColor: '#E3F2FD',
+    backgroundColor: '#1E66F9',
+    color: '#fff',
+  
   },
   inactiveBadge: {
-    backgroundColor: '#EEEEEE',
+    backgroundColor: '#ed3d3dff',
   },
   statusText: {
     fontSize: 12,
     fontWeight: '600',
   },
   activeStatusText: {
-    color: '#2196F3',
+    color: '#f1f4f7ff',
   },
   inactiveStatusText: {
-    color: '#757575',
+    color: '#fffdfdff',
   },
   deviceType: {
     fontSize: 14,
@@ -193,4 +241,16 @@ const styles = StyleSheet.create({
     fontSize: 12,
     color: '#999',
   },
+  hover:{
+     shadowColor: '#000',
+    //  shadowOffset: { width: 0, height: 2 },
+    // transform: [{ scale: 1.01 }],
+    
+    shadowOpacity: 0.2,
+    shadowRadius: 15,
+    elevation: 0,
+      ...(Platform.OS === 'web' && {
+      transition: 'all 0.3s ease', // Smooth transition on hover
+    }),
+  }
 });

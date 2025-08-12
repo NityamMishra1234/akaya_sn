@@ -1,23 +1,22 @@
-import React, { useState, useMemo } from 'react';
+import { Ionicons } from '@expo/vector-icons';
+import { format } from 'date-fns';
+import { useMemo, useState } from 'react';
 import {
-  View,
+  Alert,
+  Platform,
+  ScrollView,
+  StyleSheet,
   Text,
   TextInput,
   TouchableOpacity,
-  ScrollView,
-  StyleSheet,
-  Platform,
-  Alert,
   useWindowDimensions,
+  View,
 } from 'react-native';
-import { Ionicons } from '@expo/vector-icons';
-import { format } from 'date-fns';
 // Assuming you have Redux setup, otherwise you can pass props
-import { useSelector } from 'react-redux';
-import { RootState } from '@/redux/store';
-import * as MediaLibrary from 'expo-media-library';
-import * as Sharing from 'expo-sharing'; // For sharing files on native
 import * as FileSystem from 'expo-file-system';
+import * as Sharing from 'expo-sharing'; // For sharing files on native
+import { useSelector } from 'react-redux';
+import { RootState } from '../redux/store';
 
 
 
@@ -41,13 +40,14 @@ export default function SensorLogsTable() {
 // --- Mock Data for Demonstration ---
 // In your app, you'll get this from Redux. For this example, I'll use mock data.
 // const MOCK_DEVICE = { id: 'device-1', name: 'Living Room Sensor' };
-console.log(sensorLogs)
+// console.log(sensorLogs)
 const MOCK_LOGS = sensorLogs
-console.log(MOCK_LOGS)
+// console.log(MOCK_LOGS)
   // Get data from Redux store or use mock data
   // const device = useSelector((state: RootState) => state.devices.selectedDevice);
   // const allSensorLogs = useSelector((state: RootState) => state.devices.sensorLogs);
   const device = useSelector((state: RootState) => state.devices.selectedDevice);
+  // console.log(device)
   // console.log(MOCK_DEVICE)
   const allSensorLogs = MOCK_LOGS;
 

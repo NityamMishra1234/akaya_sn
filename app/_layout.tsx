@@ -1,108 +1,67 @@
-// app/_layout.tsx
 import { Stack } from 'expo-router';
-import React, { useEffect, useRef, useState } from 'react';
-import {
-  ActivityIndicator,
-  Animated,
-  Easing,
-  Image,
-  Platform,
-  StyleSheet,
-  Text
-} from 'react-native';
+import { useEffect } from 'react';
+import { ActivityIndicator, StyleSheet, Text, View } from 'react-native';
 import { Provider, useDispatch } from 'react-redux';
 import { PersistGate } from 'redux-persist/integration/react';
-import { fetchDevices, fetchSensorLogs } from '../redux/slices/devicesSlice';
 import store, { persistor } from '../redux/store';
+// Ensure this path is absolutely correct and the file exists at this location.
+import { fetchDevices, fetchSensorLogs } from '../redux/slices/devicesSlice';
 
-function AnimatedSplash({ onFinish }: { onFinish: () => void }) {
-  const fadeAnim = useRef(new Animated.Value(0)).current;
-
-  useEffect(() => {
-    Animated.timing(fadeAnim, {
-      toValue: 1,
-      duration: 800,
-      easing: Easing.out(Easing.ease),
-      useNativeDriver: true,
-    }).start(() => {
-      setTimeout(onFinish, 1200); // Small delay for visual appeal
-    });
-  }, []);
-
-  return (
-    <Animated.View style={[styles.splashContainer, { opacity: fadeAnim }]}>
-      <Image
-        source={require('../assets/images/logo.png')}
-        style={styles.splashLogo}
-      />
-      <Text style={styles.splashTitle}>Welcome to Akaya</Text>
-      <Text style={styles.splashSubtitle}>
-        {Platform.OS === 'web'
-          ? 'Preparing your web experience...'
-          : 'Loading your app...'}
-      </Text>
-      <ActivityIndicator size="large" color="#1E66F9" style={{ marginTop: 20 }} />
-    </Animated.View>
-  );
-}
-
+// Create a new component to house the Redux logic
 function AppContent() {
   const dispatch = useDispatch();
 
   useEffect(() => {
     const fetchAllData = async () => {
       console.log('Fetching latest device and sensor log data...');
-      dispatch(fetchDevices() as any);
+      // These calls should now correctly resolve to functions after cache clear
+      dispatch(fetchDevices() as any); 
       dispatch(fetchSensorLogs() as any);
     };
 
+    // Fetch data immediately when the app mounts
     fetchAllData();
-    const intervalId = setInterval(fetchAllData, 600000); // refresh every 10 min
-    return () => clearInterval(intervalId);
-  }, [dispatch]);
 
+    // Set up an interval to fetch data periodically (every 10 minutes)
+    const intervalId = setInterval(fetchAllData, 600000); // 10 minutes = 600000 ms
+
+    // Cleanup function: Clear the interval when the component unmounts
+    return () => clearInterval(intervalId);
+  }, [dispatch]); // Dependency array includes dispatch
+
+  // Render the rest of your app's content here
   return <Stack screenOptions={{ headerShown: false }} />;
 }
 
 export default function RootLayout() {
-  const [isReady, setIsReady] = useState(false);
-
   return (
     <Provider store={store}>
       <PersistGate
-        loading={<AnimatedSplash onFinish={() => setIsReady(true)} />}
+        loading={
+          <View style={styles.loadingContainer}>
+            <ActivityIndicator size="large" color="#1E66F9" />
+            <Text style={styles.loadingText}>Loading app...</Text>
+          </View>
+        }
         persistor={persistor}
       >
-        {isReady ? <AppContent /> : <AnimatedSplash onFinish={() => setIsReady(true)} />}
+        {/* Render AppContent as a child of PersistGate (and thus Provider) */}
+        <AppContent />
       </PersistGate>
     </Provider>
   );
 }
 
 const styles = StyleSheet.create({
-  splashContainer: {
+  loadingContainer: {
     flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
-    backgroundColor: '#ffffff',
-    paddingHorizontal: 20,
+    backgroundColor: '#f0f2f5',
   },
-  splashLogo: {
-    width: 150,
-    height: 150,
-    resizeMode: 'contain',
-    marginBottom: 20,
-  },
-  splashTitle: {
-    fontSize: 26,
-    fontWeight: 'bold',
-    color: '#1E66F9',
-    textAlign: 'center',
-  },
-  splashSubtitle: {
+  loadingText: {
+    marginTop: 10,
     fontSize: 16,
     color: '#555',
-    marginTop: 6,
-    textAlign: 'center',
   },
 });

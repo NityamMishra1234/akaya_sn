@@ -1,7 +1,6 @@
-import React from 'react';
-import { View, Text, Pressable, StyleSheet, useWindowDimensions } from 'react-native';
-import { LogOut, Server } from 'lucide-react-native';
 import { router } from 'expo-router';
+import { LogOut } from 'lucide-react-native';
+import { Image, Pressable, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import { useDispatch, useSelector } from 'react-redux';
 import { logout } from '../redux/slices/authSlice';
 import { RootState } from '../redux/store';
@@ -32,8 +31,11 @@ export default function Navbar() {
     >
       {/* Left: Logo + App Name */}
       <View style={styles.logoContainer}>
-        <Server color="#1E66F9" size={28} />
-        <Text style={styles.logoText}>Acaya</Text>
+        
+        <Image
+        style={styles.tinyLogo}
+        source={require('../assets/images/logo.png')}
+      />
       </View>
 
       {/* Right: Welcome + Logout */}
@@ -109,4 +111,10 @@ const styles = StyleSheet.create({
     fontSize: 14,
     fontWeight: '600',
   },
+  tinyLogo :{
+    width: 100,
+    height: 30,
+  
+    borderRadius: 15,
+  }
 });

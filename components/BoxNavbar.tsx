@@ -1,8 +1,7 @@
 // components/BoxNavbar.tsx
-import React from 'react';
-import { View, Text, Pressable, StyleSheet, useWindowDimensions } from 'react-native';
-import { ArrowLeft } from 'lucide-react-native';
 import { useRouter } from 'expo-router';
+import { ArrowLeft } from 'lucide-react-native';
+import { Pressable, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 
 interface BoxNavbarProps {
   title: string;
@@ -43,7 +42,8 @@ const styles = StyleSheet.create({
     borderBottomWidth: 1,
     borderColor: '#e0e0e0',
     width: '100%',
-    justifyContent : "space-between",
+    
+    // justifyContent : "space-between",
     
   },
   backButton: {

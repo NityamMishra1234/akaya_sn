@@ -1,4 +1,4 @@
-import { createSlice, PayloadAction, createAsyncThunk } from '@reduxjs/toolkit';
+import { createAsyncThunk, createSlice, PayloadAction } from '@reduxjs/toolkit';
 import { mockDevices as initialMockDevices, mockSensorLogs as initialMockSensorLogs } from '../../data/mockData';
 
 export interface Location {
